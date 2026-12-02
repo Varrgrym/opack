@@ -52,6 +52,7 @@
 | Need | Open |
 |------|------|
 | **Opack operator context** (host roles · families · think hard / check this · multi-device) | `OPACK_OPERATOR_CONTEXT.md` |
+| **Machine repo sync** (report · pull · land · recovery) | `MACHINE_REPO_SYNC.md` |
 | **User rules trim guide** (dedupe global rules vs pack) | `USER_RULES_TRIM_GUIDE.md` |
 | **Minimal user rules paste** (ready block for Cursor Settings) | `USER_RULES_MINIMAL_PASTE.md` |
 | **ChatGPT prompts** (general use · Custom Instructions · daily five · cheat sheet) | `CHATGPT_PROMPTS.md` |

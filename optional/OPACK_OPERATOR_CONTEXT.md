@@ -85,6 +85,19 @@ Leaving one machine or arriving on the other → sync **active set only** (3 pro
 
 Copy `config/active-set.example.yaml` → `config/active-set.yaml` (gitignored) and edit paths/focus list.
 
+### “update all” / “git pull” / “land”
+
+Machine-wide clone sync on this satellite. Full procedure: `optional/MACHINE_REPO_SYNC.md`.
+
+| Phrase | Mode |
+|--------|------|
+| “up to date?” · “are my clones current?” | **Report** — fetch and table only |
+| `git pull` · `pull all` | **Pull** — fast-forward; no new commits |
+| `update all` · `land` · `proceed` after a sync audit | **Land** — pull, commit coherent safe work, push, verify |
+| diverged · conflict · missing upstream | **Recovery** — wait for an explicit yes |
+
+Not **machine switch**. That pass stays the active-set leave/arrive procedure above. A dirty tree left dirty on purpose is a successful result.
+
 ### Reply shape (on request)
 
 Verdict first on status/ops · complete body (footer never excuses omission) · `TLDR:` state only · `Next steps:` action only · `(see §X)` for depth · close-out replaces footer — full rules: `OPERATOR_REPLY_PROTOCOL.md`.

@@ -10,7 +10,7 @@
 
 ## Standing prompts
 
-- Lab repo: prompt / context / spec / agent-loop formation — `@optional/OPACK_OPERATOR_CONTEXT.md` for host roles, families, `think hard` / `check this`, **machine switch**, philosophy, multi-device.
+- Lab repo: prompt / context / spec / agent-loop formation — `@optional/OPACK_OPERATOR_CONTEXT.md` for host roles, families, `think hard` / `check this`, **machine switch**, **update all**, philosophy, multi-device.
 - **plain explain** / **explain simply** → `@optional/PLAIN_EXPLAIN.md` (newcomer or owner refresher; not Mode D).
 - Organize / maintain this repo → `EXTRACT_AND_ORGANIZE.md`; keep indexes and install flags coherent.
 - Reply shape when you want scan-friendly output → `@optional/OPERATOR_REPLY_PROTOCOL.md` (not always-on).
@@ -43,11 +43,12 @@
 
 ## Repeated tasks
 
-- **Machine repo audit** (“are my clones current?” / cleanup planning): opack-shaped — run from opack workspace or document results here; sensitive local-only repos (e.g. financial-coordinator) are **verify-only, never bulk-delete**.
+- **Machine repo audit** (“are my clones current?”): **Report** mode in `@optional/MACHINE_REPO_SYNC.md`. Sensitive repos (e.g. financial-coordinator) stay in the inventory; **never bulk-delete**.
 - **Satellite repo tiers** (product / assistants / utilities per machine): document in that host’s `machine-config-*` repo (e.g. `docs/SATELLITE-REPOS.md`) — not in opack; link from thoughts pins when needed.
 - **Chat/export dumps:** `EXTRACT_AND_ORGANIZE.md`; do not re-import content already in `optional/`.
 - **Session close (opack):** `CLOSE_CHAT.md` read → **go** or **fix** → verify · commit+push notes/pack if changed; Log pickup row if WIP remains.
-- **Machine switch:** `config/active-set.yaml` + `scripts/machine-switch.sh` — see `OPACK_OPERATOR_CONTEXT.md` § machine switch.
+- **Machine repo sync** (“update all” / `git pull` / `land` / “up to date?”): `@optional/MACHINE_REPO_SYNC.md`. Report and Pull do not invent commits. Land commits coherent safe work. Dirty on purpose is a pass. `financial-coordinator` stays in the inventory — secret scan before commit; **never bulk-delete**.
+- **Machine switch:** `config/active-set.yaml` + `scripts/machine-switch.sh` — see `OPACK_OPERATOR_CONTEXT.md` § machine switch. Not the update-all pass.
 
 ## Refuses / pins (this repo)
 
@@ -139,4 +140,5 @@
 | 2026-09-06 | Session close — opack install currency | Pop Desktop reinstall done 2026-09-02; landed in `PROMPT_FAMILY_FOLLOWUPS.md` Session close · §2 updated. Next: satellite install · optional personal active-set. |
 | 2026-09-06 | Session close — expansion + shapes | Lifecycle · engagement shapes · router · Stage·Shape stanza landed. See `PROMPT_FAMILY_FOLLOWUPS.md` Session close · 2026-09-06 (expansion). |
 | 2026-09-06 | Session close — phase routing #11 | `DAY_PROMPTS` #11 landed (`96f86fa`); what-is-left paste chat-only. See `PROMPT_FAMILY_FOLLOWUPS.md` Session close · 2026-09-06 (phase routing). |
+| 2026-12-02 | Machine repo sync kit | Report / Pull / Land / Recovery. Dirty on purpose is a pass. Opack-local — not in the always-on digest. `@optional/MACHINE_REPO_SYNC.md` |
 | — | **Pickup** | **Phase routing on origin.** Next: `@optional/DAY_PROMPTS.md` §11 on real multi-repo fork · `@optional/PROMPT_FAMILY_FOLLOWUPS.md` Session close · 2026-09-06 (phase routing) · §2 re-install if stale · Garden slices in UAH/launcher chats. |
