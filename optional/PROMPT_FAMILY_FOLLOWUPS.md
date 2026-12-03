@@ -453,3 +453,34 @@ Older overlay parked item (gather evidence). Unrelated to prompt-family complete
 | Satellite `Projects/` pull all | Session close 2026-09-19 (Projects pull all) · 7 repos · `thoughts` on `master` |
 | Close → new chat read-only review | Session close 2026-09-20 (kits) · `@PROJECT_REVIEW_READONLY.md` + `@PROJECT_REVIEW.md` |
 | Close-out paste / go vs land | Session close 2026-09-20 (kits) · `@optional/CLOSE_CHAT.md` operator paste |
+| Milton / Top 4 vocabulary from ChatGPT export | Session close 2026-11-17 (Dad Horse execution chat) · term table in chat only |
+| Persist handicapping glossary in product repo | Session close 2026-11-17 · `@optional/EXTRACT_CHAT_EXPORT_PROMPT.md` or operator-chosen subject doc |
+
+---
+
+## Session close · 2026-11-17 (Dad Horse Handicap · ChatGPT export read-only)
+
+**From:** Cursor execution chat · workspace `Dad Horse Handicap` · **go** landed here (optional opack only).
+
+**Intended goal:** Read only `/home/mmedina429/Downloads/R-chatgpt-export-2026-11-17.zip` (41 transcripts, Oct–Nov 2026); **no** copy of zip/transcripts/quotes into repo; produce Milton (Papi) handicapping **term list** in chat (name · one-sentence intent in his words · scan vs elimination · column/file if named); skip non-workflow chats; treat 95% / verified-50 / backtest tables as **claims**; no computed record; Equibase attribution only when stated (mark unverified).
+
+**Outcome:** **done** (chat scope). Full term table delivered in-thread; zip extracted under `/tmp/chatgpt-export` only.
+
+**Honesty:** Goal **met** — vocabulary extraction, not product implementation. TAS/SHUT/KOD **order** clear from protocol text; full acronym definitions not uniformly in Milton’s voice in export. Export interpreted, not independently audited.
+
+**Gap / unverified:** No durable glossary file in `Dad Horse Handicap` (by design for this chat). 2026 race provenance not asserted except where transcript names Equibase/`tvg.equibase.com` (unverified).
+
+**Leftover state:** Ephemeral `/tmp/chatgpt-export`; no repo writes from extraction pass.
+
+**Landed (this go):** Keepers in this § only — not committed.
+
+**Follow-ups (next chat · `@` pickup):**
+- Optional: distill term table into `Dad Horse Handicap` subject doc via `@optional/EXTRACT_CHAT_EXPORT_PROMPT.md` (operator picks path; still no personal-chat paste policy).
+- Optional: TAS/SHUT/KOD glossary from `Establish Top 4 Protocol` + `October 11 Authoritative Protocol` attachments if those files are mounted elsewhere.
+- Re-open export: same zip path or refreshed export; read-only rule unchanged.
+
+**decided:** Chat deliverable = term list in chat; chat ≠ project; close without day #10 or repo implementation.
+
+**parked:** Product-repo vocabulary doc · formal protocol acronym sheet · backtest reconciliation.
+
+**NOT pursuing now:** day #10 · git commit in Dad Horse · copy ChatGPT export into repo · validate GATO 60% / first-50 Pick 6 leaderboards.
