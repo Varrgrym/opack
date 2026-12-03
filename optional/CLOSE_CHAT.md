@@ -1,11 +1,13 @@
 # Close out this chat
 
-**Status:** active kit · 2026-09-06 · opack optional  
-**Job:** honest read (steps 1–6) · **go** (land state → verify → close) · **fix** (only if *this chat* still blocking)  
+**Status:** active kit · 2026-12-02 · opack optional  
+**Job:** honest read (steps 1–6) · **go** (land authorized keepers → verify each write → close) · **fix** (only if leaving today is unsafe)  
 **Phrase lock:** “close out this chat” · “close this chat” · “can I close this?” · “session close”  
-**Execute locks:** **go** (land → verify → close) · **fix** (run fix plan — only when read phase was NO) · **not** `land` alone (operator habit: “go, fix, or land” → use **go** or **fix** only)  
+**Execute locks:** **go** (write boundary → land → verify → close) · **fix** (run fix plan — only when read phase was NO) · **not** `land` alone (operator habit: “go, fix, or land” → use **go** or **fix** only)  
 **Companions:** DoD/stop · handoff (`RUNTIME.md`) · extract (`EXTRACT_AND_ORGANIZE.md`) · day #10 (`DAY_PROMPTS.md` · **separate ask**) · UX (`CURSOR_CHAT_HYGIENE.md`)  
-**NOT:** auto-run day #10 at close · backlog at exit · infinite polish · auto-commit product code · re-litigate the whole project
+**NOT:** auto-run day #10 at close · backlog at exit · infinite polish · auto-commit product code · re-litigate the whole project · writes before **go**
+
+**Locks:** chat closure is independent of project completion · original DoD is not rewritten · **go** authorizes landing, verification, and closure · day #10 is never automatic.
 
 ---
 
@@ -13,40 +15,49 @@
 
 Operator is about to leave the thread. Run **read phase once** — do not nag.
 
-**Chat ≠ project:** the **product goal need not be met** for this chat to close cleanly. Pursuing the real goal later is a **new chat** — not a blocker here.
+**Chat ≠ project:** the **product goal need not be met** for this chat to close cleanly. Closing the chat does not complete the project. Pursuing the real goal later is a **new chat**.
 
 **Honesty ≠ blocking:** say plainly when the goal was **not** met (workaround only · unverified · partial). **Land that state on go** — then close. Do not convert product gaps into a task list unless read phase is **NO** for *this chat*.
+
+**Blocking vs non-blocking:** **Blocking** means leaving today would lose important state or leave the operator unsafe to go. **Non-blocking** means the product would improve if someone did it later. Unfinished non-blocking work is never a NO.
 
 **Do not** auto-compose `DAY_PROMPTS.md` #10 at close. Run day #10 only when the operator explicitly asks *“are we actually done?”*
 
 **Core question:** *Can I leave this thread after landing honest state?* (not “is the product finished?”)
 
-**Phases:** **Read** (1–6 · no writes) → **go** (land + close) · or **fix** (only if NO).
+**Write boundary:**
+
+| When | Allowed |
+|------|---------|
+| Before **go** / **fix** | Inspect, classify, prepare the closeout. No writes, edits, installs, commits, or other state changes. |
+| On **go** | Write only the keepers named in the read phase, to the destinations named there. |
+| After those writes | Verify each destination. Then close. Do not open new work in this thread. |
 
 ---
 
 ## Pinned land target
 
-One default path per repo — overlay pin wins. Append only; no new trivia files.
+One default path per repo — overlay pin wins. Append only; no new trivia files. Do not invent destinations. Avoid a second copy of the same session block.
 
 | Repo | Default land path |
 |------|-------------------|
 | **opack** | `optional/PROMPT_FAMILY_FOLLOWUPS.md` |
 | **Installed project** | overlay pin or `docs/follow-ups.md` |
+| **thoughts** | `inbox/follow-ups.md` |
 
-Also append to **subject docs touched this chat** (e.g. `SOBER.md` for Sober work). Multi-device WIP → overlay Log / Pickup row — not a second land file.
+Also append to **subject docs touched this chat** (e.g. `SOBER.md` for Sober work) when the decision belongs there. Multi-device WIP → overlay Log / Pickup row — not a second land file.
 
-**Useful** residue → `EXTRACT_AND_ORGANIZE.md` — not the close gate. Close lands **Must-land** session state + follow-ups.
+**Useful** residue → `EXTRACT_AND_ORGANIZE.md` — not the close gate. Close lands **authorized keepers**: session state + follow-ups.
 
 ---
 
 ## Land policy (decide-low / ask-high)
 
-Applies on **go** (or after **fix**).
+Applies on **go** (or after **fix**). Nothing in this table is allowed before **go**.
 
 | Action | On go? |
 |--------|--------|
-| Honest session state (goal · outcome · gap · leftover system state) | **Yes** — decide-low |
+| Honest session state (original DoD · achieved · verified · unverified · leftover) | **Yes** — decide-low |
 | Follow-ups for a **future** session | **Yes** — decide-low |
 | Append to pinned path / subject doc / touched files | **Yes** — decide-low |
 | Notes/pack/overlay → commit+push (multi-device) | **Yes** — decide-low |
@@ -62,27 +73,40 @@ Do not invent backlog. Park optional pursue-later items; do not assign work at e
 ### Read (steps 1–6 · no writes)
 
 ```text
-1. GOALS     Intended goal · this chat’s DoD (original · added · abandoned/NOT).
-2. CHECK     done · partial · not started · parked. Discussion ≠ done.
-3. HONESTY   Goal met? If not: what was actually achieved (workaround · unverified · blocked)?
-             Leftover system state? (overrides · flags · temp config)
-4. EXTRACT   Chat-only keepers: decided · NOT · parked · open Q.
-5. MUST-LAND What to write on go: session state summary + follow-ups (paths).
-6. VERDICT   YES (say go) or NO (fix plan · say fix). No writes yet.
+1. GOALS     Original DoD frozen. Added and abandoned/NOT stay separate.
+             Do not silently expand or rewrite the original goal.
+2. CHECK     Each requirement: done · partial · not started · parked.
+             done = implemented and verified. partial = some work, DoD not met.
+             not started = no implementation. parked = intentionally deferred.
+             Discussion, agreement, proposals, and drafts ≠ done.
+3. HONESTY   Goal met? YES | NO | PARTIAL.
+             Achieved = work performed. Verified = evidence confirms it.
+             Unverified = claimed or looks complete, evidence insufficient.
+             A discussed, drafted, or supposedly saved doc is not landed until verified.
+             Leftover system state (overrides · flags · temp config · processes).
+4. KEEPERS   Decided · NOT · parked · open Q. Exact destination path for each.
+             Decision state ≠ landed state. Pursue-later ≠ blocking.
+5. DESTINATIONS  Defaults below, unless an overlay pin says otherwise. No invented paths.
+6. VERDICT   YES (say go) or NO (say fix). No writes yet.
+             YES = safe to leave today, not “the project is finished.”
 ```
 
 **YES** when the operator can leave after **landing state** — even if the **product goal was not met**.  
-**NO** only when something still **blocks closing this chat today** and the operator wants it fixed **now** (not “product unfinished someday”).
+**NO** only when something **blocking** still prevents leaving today (lost state, unsafe leftover). Not because the product is unfinished in principle.
 
 ### Execute
 
 ```text
-7. GO        Land Must-land (honest state + follow-ups) → commit+push notes/pack if changed
-             → verify (git status · paths) → YES close
-8. FIX       (after NO only) Smallest blocking fixes → land → verify → close
+7. GO        Write only authorized keepers → verify each write
+             (destination · content · traceability) → commit+push notes/pack if changed
+             → handoff · @ pickup · close. Do not start new work.
+8. FIX       (after NO only) Smallest blocking fixes → then same as go. No new scope.
 9. HANDOFF   NO or mid-fix: Intent · Facts · Open risk
-             YES after go: paths · what was landed · pursue-later (@-able) if any
+             YES after go: paths · what landed · verification status ·
+             @ pickup for non-blocking remainder (marker for the next chat, not a cue to continue here)
 ```
+
+**Verify each write:** the path is the one named in the read phase; the append is present and existing content is intact; the block states original DoD plus achieved / verified / unverified so a later chat can trace the claim. `git status` after a notes/pack commit.
 
 ---
 
@@ -92,44 +116,52 @@ Write to subject doc and/or pinned follow-ups path:
 
 ```text
 ## Session close · <date>
-**Intended goal:** …
-**Outcome:** done | workaround | partial | not achieved
-**Gap:** … (e.g. never verified with viewer; black screen unconfirmed fixed)
-**Leftover state:** … (e.g. flatpak X11 override still on · revert command)
+**Original DoD:** … (unchanged from chat start)
+**Added:** … · or none
+**Abandoned/NOT:** … · or none
+**Goal met:** YES | NO | PARTIAL
+**Achieved:** …
+**Verified:** …
+**Unverified:** …
+**Leftover state:** … · or none
+**Blocking:** … · or none
+**Non-blocking (parked):** …
 **Follow-ups (next chat):** … · or none
-**NOT pursuing now:** …
 ```
 
 ---
 
 ## Verdict shapes (read phase)
 
-### YES — land honest state; say go
+### YES — safe to leave; say go
 
 ```text
-YES — you can close after go.
+YES — you can leave after go. This is not a claim that the project is finished.
 
-Goal met: yes | no (workaround / partial / unverified)
-Must-land on go: … (paths)
-Pursue later (parked · not blocking close): … · or none
-Say go to land and close.
+Goal met: YES | NO | PARTIAL
+Achieved / verified / unverified: …
+Must-land on go: … (exact paths)
+Blocking: none
+Non-blocking (parked · not a reason to stay): … · or none
+Say go to land, verify, and close.
 ```
 
 Product **NOT DONE** is allowed. Say so plainly; land it; do not open new work.
 
-### NO — must fix before close today
+### NO — blocking before leave today
 
 ```text
-NO — blocking for *this chat* before you can leave.
+NO — leaving today is unsafe until this is fixed. Not because the product goal is unfinished.
+
+Intent: …
+Facts: …
+Open risk: …
 
 Fix plan (smallest · no new scope):
 - [ ] …
 
 Say fix to run · then land · verify · close.
-Handoff (if leaving mid-fix): Intent · Facts · Open risk
 ```
-
-Use only when the operator **won’t** close until the listed item is fixed **now** — not because the product goal is unfinished in principle.
 
 ---
 
@@ -138,22 +170,102 @@ Use only when the operator **won’t** close until the listed item is fixed **no
 ```text
 Close out this chat.
 
-Chat ≠ project. I can leave even if the product goal wasn’t met.
-Be honest: goal met or workaround only? Land that state on go — don’t open new work in this thread.
-Do not run day #10 unless I ask. Read phase: no writes.
+Chat ≠ project. I can leave even if the product goal wasn't met. Closing this chat does not require completing the larger project.
 
-1) Intended goal · this chat’s DoD (original · added · abandoned/NOT).
-2) Check each: done · partial · not started · parked (discussion ≠ done).
-3) Honesty: goal met? If not — achieved · unverified · leftover system state?
-4) Keepers → must-land on go: decided · NOT · parked · open Q — with paths (see defaults below). Pursue-later ≠ blocking.
-5) Default land (override if overlay pin says otherwise):
-   - opack → optional/PROMPT_FAMILY_FOLLOWUPS.md
-   - thoughts → inbox/follow-ups.md
-   - installed product → OPERATOR_WORKFLOW.md Log or docs/follow-ups.md
-   - also append to subject doc(s) touched this chat
-6) Verdict:
-   - YES — reply go (land + verify + close; handoff what landed · @ pickup)
-   - NO — only if I must fix something before leaving today; reply fix · handoff Intent · Facts · Open risk
+Be honest: goal met, partially met, or workaround only? Never manufacture completion.
+
+Do not run day #10 unless I explicitly ask.
+
+Phase 1 — READ ONLY
+
+No writes, edits, installs, commits, or other state changes. Inspect and prepare the closeout only.
+
+1. Intended goal
+
+Recover this chat's Definition of Done (DoD).
+
+Classify requirements:
+
+- Original: part of the initial goal.
+- Added: explicitly introduced during this chat.
+- Abandoned/NOT: explicitly dropped or rejected.
+
+Do not silently rewrite the original goal.
+
+2. Requirement status
+
+Check each requirement independently:
+
+- Done: implemented and verified.
+- Partial: some work completed, but DoD not met.
+- Not started: no implementation.
+- Parked: intentionally deferred.
+
+Discussion, agreement, proposals, and drafts ≠ done.
+
+3. Honest outcome
+
+State explicitly:
+
+- Goal met? YES / NO / PARTIAL.
+- Achieved: what actually happened.
+- Verified: what evidence confirms.
+- Unverified: what cannot be confirmed.
+- Leftover system state: outstanding changes, installations, processes, artifacts, or other side effects.
+
+Distinguish a working workaround from achievement of the intended goal.
+
+4. Keepers — what must land on GO
+
+Classify each item:
+
+- Decided: accepted and worth preserving.
+- NOT: rejected or explicitly excluded.
+- Parked: intentionally deferred.
+- Open Q: unresolved question worth retaining.
+
+Identify the exact destination path for every keeper.
+
+Pursue-later ≠ blocking. Do not turn parked work or open questions into new assignments.
+
+5. Default landing destinations
+
+Override these only when an explicit overlay pin specifies otherwise.
+
+- opack: optional/PROMPT_FAMILY_FOLLOWUPS.md
+- thoughts: inbox/follow-ups.md
+- installed product: OPERATOR_WORKFLOW.md Log or docs/follow-ups.md
+- Subject documentation: append relevant decisions and outcomes to each subject document touched by this chat.
+
+Avoid duplicate entries. Preserve existing content. Do not invent destinations.
+
+6. Verdict — can I leave?
+
+YES — reply go
+
+I can safely leave today, regardless of whether the larger goal was achieved.
+
+On GO:
+
+1. Land the authorized keepers.
+2. Verify every write against its intended destination.
+3. Report exactly what landed, with paths and verification status.
+4. Provide a concise handoff and @ pickup for any remaining work.
+5. Close this chat. Do not initiate new work in this thread.
+
+NO — reply fix
+
+Use only when something genuinely must be fixed before I can safely leave today.
+
+Provide:
+
+- Intent: what must be fixed.
+- Facts: what is actually wrong or incomplete.
+- Open risk: consequence of leaving it unresolved.
+
+Do not use NO merely because the original product goal remains incomplete.
+
+Final rule: Close the chat, not the project. Preserve the truth, land the knowledge, and leave a clear boundary between completed work and future work.
 ```
 
 ---
@@ -170,10 +282,12 @@ go
 fix
 ```
 
-**go** — write Must-land (honest state + follow-ups) · commit+push notes/pack/overlay if changed · verify (git status · paths) · handoff what landed · YES close.  
+**go** — write only the keepers named in the read · verify destination, content, and traceability · commit+push notes/pack/overlay if changed · handoff what landed · `@` pickup is a marker for the next chat · close.  
 **fix** — after NO only · smallest blocking fixes · then same as **go** · no new scope.
 
 **Not a third lock:** `land` means the write inside **go**. Saying “go, fix, or land” → pick **go** (YES) or **fix** (NO). Do not treat **land** alone as “write without verify.”
+
+**@ pickup:** name the next chat’s entry (path, phrase, or the natural resume point). It is not permission to keep working in this thread.
 
 ---
 
@@ -195,10 +309,15 @@ Cold lead: prior chat not evidence — repo + landed docs only.
 
 ## Agent standing behavior
 
-Read phase: **no writes**. State product NOT DONE plainly when true — that is not a NO verdict by itself.  
-**go** = land → verify → handoff → close — no verbal YES without verify. **land** is not a separate execute token.  
-Do not spawn a backlog at exit. Park pursue-later; operator opens a new chat when ready.  
-Do not auto-run day #10. Do not commit product code unless operator asked this session.
+Before **go** or **fix**: no writes. Preparing the closeout in the reply is not a write.  
+**YES** means safe to leave, not project complete. State product NOT DONE plainly when true — that is not a NO by itself.  
+**go** authorizes the named keepers only, then verification, then close. No verbal close without verify. **land** is not a separate execute token.  
+Do not spawn a backlog at exit. Non-blocking leftovers stay parked. `@` pickup does not resume work here.  
+Do not auto-run day #10. Do not commit product code unless the operator asked this session.  
+Do not rewrite the original DoD to match what happened.
+
+**Parked (this kit):** elaborate closeout automation · extra statuses beyond done / partial / not started / parked · automatic project resumption.  
+**Open Q:** whether `@` pickup must name a specific future trigger, or the next natural resume point is enough. Until decided, name the resume point (path or phrase) and stop.
 
 ---
 
@@ -221,3 +340,4 @@ Do not auto-run day #10. Do not commit product code unless operator asked this s
 | Date | Change | Why |
 |------|--------|-----|
 | 2026-09-20 | Operator paste: land defaults · go vs land · post-go handoff | Reduce ambiguous “go, fix, or land” execute |
+| 2026-12-02 | Write boundary · frozen original DoD · achieved/verified/unverified · blocking vs non-blocking | Stop goalpost drift and “unfinished ⇒ NO”; **go** is the only write authorization |

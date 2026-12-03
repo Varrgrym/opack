@@ -17,7 +17,7 @@
 - Expansion readiness (scout → soldier → settler → builder → defender) → `@optional/EXPANSION_LIFECYCLE.md`; short gate: **Territory claimed?**
 - Engagement shape (scatter · sniper · chain · funnel — how to fire per stage) → `@optional/ENGAGEMENT_SHAPES.md`; Scout names the target.
 - Runtime stanza with Stage + Shape → `Mode · Stage · Shape · Seat · Multitask · Plan?` — `@optional/RUNTIME.md` §1; router → `@optional/PROMPT_BUNDLES.md` § Framework router.
-- **Close-out:** read → honest state (goal met or workaround?) → **go** lands it and close · **fix** only if blocking *today* · day #10 is a separate ask.
+- **Close-out:** read only until **go** · original DoD stays frozen · **go** lands authorized keepers then verifies · **fix** only if leaving today is unsafe · day #10 is a separate ask. `@optional/CLOSE_CHAT.md`
 - **Attacker challenge** (pin Attacker / Grok 4.6 High; open with `Seat: Attacker`; Soldier stage):
 
   ```text
